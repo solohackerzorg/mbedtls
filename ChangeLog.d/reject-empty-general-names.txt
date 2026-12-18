@@ -1,0 +1,7 @@
+Bugfix
+   * Reject certificates and certificate requests whose subjectAltName
+     extension contains an empty GeneralNames sequence, and authority
+     key identifiers whose authorityCertIssuer is empty. RFC 5280
+     requires GeneralNames to contain at least one name; previously
+     such an extension was accepted and recorded as present with no
+     names in it.

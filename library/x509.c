@@ -1295,6 +1295,15 @@ int mbedtls_x509_get_subject_alt_name_ext(unsigned char **p,
     size_t tag_len;
     mbedtls_asn1_sequence *cur = subject_alt_name;
 
+    /* GeneralNames ::= SEQUENCE SIZE (1..MAX) OF GeneralName, so an
+     * empty sequence is malformed. Reject it here, as is already done
+     * for empty extended key usage and certificate policies sequences,
+     * rather than recording the extension as present with no names. */
+    if (*p >= end) {
+        return MBEDTLS_ERROR_ADD(MBEDTLS_ERR_X509_INVALID_EXTENSIONS,
+                                 MBEDTLS_ERR_ASN1_INVALID_LENGTH);
+    }
+
     while (*p < end) {
         mbedtls_x509_subject_alternative_name tmp_san_name;
         mbedtls_x509_buf tmp_san_buf;
